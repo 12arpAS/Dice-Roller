@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice Roller (TypeScript)</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    width:320px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    background:#4CAF50;
+    color:#fff;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+
+#number{
+    margin:20px 0;
+    font-size:40px;
+    color:#2196F3;
+}
+
+#dice{
+    font-size:90px;
+    margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🎲 Dice Roller</h1>
+
+    <button id="rollBtn">Roll Dice</button>
+
+    <h2 id="number">1</h2>
+
+    <div id="dice">⚀</div>
+</div>
+
+<script>
+const button = document.getElementById("rollBtn");
+const number = document.getElementById("number");
+const dice = document.getElementById("dice");
+
+const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+
+button.addEventListener("click", () => {
+
+    const value = Math.floor(Math.random() * 6) + 1;
+
+    number.textContent = value;
+
+    dice.textContent = faces[value - 1];
+
+});
+</script>
+
+</body>
+</html>
